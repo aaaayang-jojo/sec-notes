@@ -7,8 +7,8 @@
 | 题目 | SQL injection UNION attack, determining the number of columns returned by the query |
 | 链接 | https://portswigger.net/web-security/sql-injection/union-attacks/lab-determine-number-of-columns |
 | 时间 | 2026-12-16 23:00 左右 |
-| 完成方式 | 用 `order by` 判出 3 列 → 继续找库名卡住 → 看 solution（`union select NULL,NULL,NULL-- -`） |
-| 是否独立完成 | **否**（看了 solution）→ 按规则需重打 |
+| 完成方式 | 第一次看了 solution；**已重打通过，不看 solution** |
+| 是否独立完成 | 重打：是 |
 
 ---
 
@@ -57,5 +57,5 @@
 
 ## 待办
 
-- [ ] 重置 Lab 3，不看 solution 重打：直接 `' UNION SELECT NULL,NULL,NULL-- -`，看到 Solved 截图
-- [ ] 进入下一页 Lab：UNION attack, finding a column containing text / 查库名版本
+- [x] 重置 Lab 3，不看 solution 重打：`' UNION SELECT NULL,NULL,NULL-- -` → Solved（2026-12-16）
+- [ ] 下一题：UNION attack, finding a column containing text
