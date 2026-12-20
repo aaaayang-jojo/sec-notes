@@ -5,6 +5,22 @@
 
 ---
 
+## 速记表（先背这 5 行）
+
+|  | MySQL | PostgreSQL | Oracle | MSSQL |
+|---|---|---|---|---|
+| 版本 | `@@version` | `version()` | `FROM v$version`（`banner`） | `@@version` |
+| 当前库 | `database()` | `current_database()` | 无此函数（库=用户/schema） | `DB_NAME()` |
+| 多行拼一行 | `group_concat(x)` | `string_agg(x, ',')` | `LISTAGG` | `STRING_AGG`（2017+） |
+| `SELECT 1` 不带 FROM | 可以 | 可以 | **不行，要 `FROM dual`** | 可以 |
+| 延时（盲注） | `SLEEP(5)` | `pg_sleep(5)` | `DBMS_PIPE.RECEIVE_MESSAGE` / `DBMS_LOCK.SLEEP` | `WAITFOR DELAY '0:0:5'` |
+
+补充：字符串拼接 —— Oracle/PG `a || b`，MySQL `CONCAT(a,b)`，MSSQL `a + b`；注释 —— `#` 只有 MySQL 认。
+
+**判断顺序：① 报错特征 → ② 上面的语法探针 → ③ 题面标题。先指纹、后函数。**
+
+---
+
 ## 为什么要先判库
 
 同一件事，各家 SQL 的写法不同：
